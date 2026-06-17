@@ -1,0 +1,18 @@
+services:
+  timetable:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      DATA_DIR: /data
+      BASE_URL: http://localhost:5000
+      FRONTEND_URL: http://localhost:5000
+      GMAIL_USER: ${GMAIL_USER}
+      GMAIL_APP_PASS: ${GMAIL_APP_PASS}
+      EMAIL_TO: ${EMAIL_TO}
+    volumes:
+      - timetable-data:/data
+
+volumes:
+  timetable-data:
